@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر صفاء للأواني المنزلية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+        :root {
+            --brown-dark: #3E2723;
+            --brown-mid: #6D4C41;
+            --brown-light: #A1887F;
+            --gold: #C89D28;
+            --gold-hover: #DFB43A;
+            --bg-cream: #FAF6F0;
+            --white: #FFFFFF;
+            --text-main: #241612;
+            --border-color: #E6DDD3;
+            --danger: #C62828;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            line-height: 1.7;
+            direction: rtl;
+        }
+
+        /* الشريط العلوي */
+        header {
+            background: linear-gradient(90deg, var(--brown-dark), #4E342E);
+            color: var(--white);
+            padding: 14px 5%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--gold);
+            box-shadow: 0 4px 16px rgba(36, 22, 18, 0.22);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--gold), #9E7714);
+            color: var(--brown-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        .brand-name {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--gold-hover);
+            display: block;
+        }
+
+        .brand-sub {
+            font-size: 12px;
+            color: #EFEBE9;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 7px 14px;
+            border-radius: 25px;
+            transition: 0.25s ease;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(200, 157, 40, 0.2);
+            color: var(--gold-hover);
+        }
+
+        nav ul li a.cart-btn {
+            background-color: var(--gold);
+            color: var(--brown-dark);
+            font-weight: 700;
+        }
+
+        /* الصفحة الرئيسية (Hero) */
+        .hero {
+            background-image: linear-gradient(115deg, rgba(36, 22, 18, 0.8), rgba(78, 52, 46, 0.7)),
+                              url('images/hero.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 430px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--white);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(200, 157, 40, 0.22);
+            border: 1px solid var(--gold);
+            color: var(--gold-hover);
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 span {
+            color: var(--gold-hover);
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #F5EFEA;
+            margin-bottom: 24px;
+        }
+
+        .btn {
+            background-color: var(--gold);
+            color: var(--brown-dark);
+            border: none;
+            padding: 11px 22px;
+            border-radius: 28px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--gold-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--gold);
+            margin-right: 10px;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--gold);
+            color: var(--brown-dark);
+        }
+
+        /* الأقسام العامة */
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 52px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 34px;
+        }
+
+        .section-title h2 {
+            font-size: 29px;
+            font-weight: 800;
+            color: var(--brown-dark);
+        }
+
+        .section-title .divider {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--brown-mid), var(--gold));
+            margin: 10px auto 0;
+            border-radius: 4px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 6px 20px rgba(62, 39, 35, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .offer-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background-color: var(--danger);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .card img {
+            width: 100%;
+            height: 205px;
+            object-fit: cover;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .card-body {
+            padding: 18px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--brown-dark);
+            margin-bottom: 6px;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: var(--brown-mid);
+            margin-bottom: 12px;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--brown-dark);
+            margin-bottom: 14px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #9E9E9E;
+            font-size: 14px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        /* السلة والدفع واتصل بنا */
+        .panel {
+            background-color: var(--white);
+            border-radius: 16px;
+            padding: 26px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 6px 20px rgba(62, 39, 35, 0.08);
+        }
+
+        .cart-grid,
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            align-items: start;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px 10px;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+
+        th {
+            background-color: var(--brown-dark);
+            color: var(--gold-hover);
+        }
+
+        .qty-btn {
+            background-color: var(--bg-cream);
+            border: 1px solid var(--brown-mid);
+            color: var(--brown-dark);
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: var(--danger);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .total-row {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 2px dashed var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--brown-dark);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 700;
+            color: var(--brown-dark);
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #D7CCC8;
+            border-radius: 10px;
+            font-size: 15px;
+            background-color: #FFFDFB;
+        }
+
+        .payment-options {
+            display: grid;
+            gap: 10px;
+            margin: 10px 0 18px;
+        }
+
+        .payment-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            border: 1.5px solid #D7CCC8;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .payment-box:has(input:checked) {
+            border-color: var(--gold);
+            background-color: #FFF9E6;
+        }
+
+        .info-item {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        footer {
+            background-color: var(--brown-dark);
+            color: #F5EFEA;
+            text-align: center;
+            padding: 22px 15px;
+            border-top: 3px solid var(--gold);
+            font-size: 14px;
+        }
+
+        footer span {
+            color: var(--gold-hover);
+            font-weight: 700;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            background-color: var(--brown-dark);
+            color: var(--white);
+            border-right: 4px solid var(--gold);
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: 0.3s ease;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+</style>
+</head>
+<body>
+
+<header>
+<a href="#home" class="brand">
+<div class="brand-logo">ص</div>
+<div>
+<span class="brand-name">متجر صفاء للأواني المنزلية</span>
+<small class="brand-sub">أناقة السفرة وجودة المطبخ</small>
+</div>
+</a>
+<nav>
+<ul>
+<li><a href="#home">الرئيسية</a></li>
+<li><a href="#offers">العروض</a></li>
+<li><a href="#products">المنتجات</a></li>
+<li><a href="#contact">اتصل بنا</a></li>
+<li><a href="#checkout" class="cart-btn">السلة والدفع (<span id="cart-count">0</span>)</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- الصفحة الرئيسية -->
+<section id="home" class="hero">
+<div class="hero-content">
+<span class="hero-badge">متجر صفاء للأواني المنزلية</span>
+<h1>فخامة المائدة وأواني الضيافة <span>بلمسة راقية</span></h1>
+<p>تشكيلة متكاملة من أطقم السفرة، الترامس، القدور، وأدوات التقديم بالجنيه السوداني.</p>
+<a href="#products" class="btn">اكتشفي المنتجات</a>
+<a href="#offers" class="btn btn-outline">عروض اليوم</a>
+</div>
+</section>
+
+<!-- العروض -->
+<section id="offers" class="section">
+<div class="section-title">
+<h2>عروض الأسبوع</h2>
+<div class="divider"></div>
+</div>
+<div class="grid" id="offers-grid"></div>
+</section>
+
+<!-- المنتجات -->
+<section id="products" class="section">
+<div class="section-title">
+<h2>المنتجات</h2>
+<div class="divider"></div>
+</div>
+<div class="grid" id="products-grid"></div>
+</section>
+
+<!-- السلة وطريقة الدفع -->
+<section id="checkout" class="section">
+<div class="section-title">
+<h2>السلة وطريقة الدفع</h2>
+<div class="divider"></div>
+</div>
+<div class="cart-grid">
+<div class="panel">
+<h3 style="color: var(--brown-dark); margin-bottom: 14px;">محتويات السلة</h3>
+<div style="overflow-x: auto;">
+<table>
+<thead>
+<tr>
+<th>المنتج</th>
+<th>السعر</th>
+<th>الكمية</th>
+<th>الإجمالي</th>
+<th>حذف</th>
+</tr>
+</thead>
+<tbody id="cart-tbody"></tbody>
+</table>
+</div>
+<div class="total-row">
+<span>الإجمالي الكلي:</span>
+<span id="cart-total">0 ج.س</span>
+</div>
+</div>
+
+<div class="panel">
+<h3 style="color: var(--brown-dark); margin-bottom: 14px;">إتمام الطلب والدفع</h3>
+<form id="order-form">
+<div class="form-group">
+<label for="name">الاسم الكامل</label>
+<input type="text" id="name" placeholder="اكتبي اسمك الكامل" required>
+</div>
+<div class="form-group">
+<label for="phone">رقم الهاتف</label>
+<input type="tel" id="phone" placeholder="09XXXXXXXX" required>
+</div>
+<div class="form-group">
+<label for="address">المدينة والحي</label>
+<input type="text" id="address" placeholder="مثال: أم درمان - حي الملازمين" required>
+</div>
+<label style="font-weight: 700; color: var(--brown-dark); font-size: 14px;">طريقة الدفع</label>
+<div class="payment-options">
+<label class="payment-box">
+<input type="radio" name="payment" value="بنكك (تحويل بنكي)" checked>
+<span>بنكك (تحويل بنكي)</span>
+</label>
+<label class="payment-box">
+<input type="radio" name="payment" value="فوري / أوكاش">
+<span>فوري / أوكاش</span>
+</label>
+<label class="payment-box">
+<input type="radio" name="payment" value="الدفع عند الاستلام">
+<span>الدفع نقداً عند الاستلام</span>
+</label>
+</div>
+<button type="submit" class="btn" style="width: 100%;">تأكيد الطلب</button>
+</form>
+</div>
+</div>
+</section>
+
+<!-- اتصل بنا -->
+<section id="contact" class="section">
+<div class="section-title">
+<h2>اتصل بنا</h2>
+<div class="divider"></div>
+</div>
+<div class="contact-grid">
+<div class="panel">
+<h3 style="color: var(--brown-dark); margin-bottom: 14px;">معلومات التواصل</h3>
+<p class="info-item"><strong>المتجر:</strong> متجر صفاء للأواني المنزلية</p>
+<p class="info-item"><strong>الموقع:</strong> الخرطوم / أم درمان - السوق الرئيسي</p>
+<p class="info-item"><strong>الهاتف / واتساب:</strong> 0912345678</p>
+<p class="info-item"><strong>البريد الإلكتروني:</strong> info@safa-store.sd</p>
+<p class="info-item"><strong>ساعات العمل:</strong> يومياً من 9 صباحاً حتى 9 مساءً</p>
+</div>
+<div class="panel">
+<h3 style="color: var(--brown-dark); margin-bottom: 14px;">أرسلي رسالة</h3>
+<form id="contact-form">
+<div class="form-group">
+<label for="c-name">الاسم</label>
+<input type="text" id="c-name" placeholder="اسمك الكريم" required>
+</div>
+<div class="form-group">
+<label for="c-phone">رقم الهاتف</label>
+<input type="tel" id="c-phone" placeholder="رقم للتواصل" required>
+</div>
+<div class="form-group">
+<label for="c-msg">الرسالة</label>
+<textarea id="c-msg" rows="3" placeholder="اكتبي رسالتك هنا..." required></textarea>
+</div>
+<button type="submit" class="btn">إرسال الرسالة</button>
+</form>
+</div>
+</div>
+</section>
+
+<footer>
+        جميع الحقوق محفوظة &copy; 2026 <span>متجر صفاء للأواني المنزلية</span> - الجنيه السوداني (ج.س)
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+        // إعدادات الربط مع Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDFdmxTU-n5utMOwFECL1V8vIMMiWHn82A",
+            authDomain: "safa-a075e.firebaseapp.com",
+            projectId: "safa-a075e",
+            storageBucket: "safa-a075e.firebasestorage.app",
+            messagingSenderId: "777399364972",
+            appId: "1:777399364972:web:4290050c3ccee3b361d749",
+            measurementId: "G-9959TJFZGS"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        console.log("تم الربط مع Firebase بنجاح:", app.name);
+
+        // ضعي صورك في مجلد images وعدّلي الامتداد (.jpg / .png / .webp)
+        const offers = [
+            {
+                id: 1,
+                name: "طقم سفرة بورسلين مذهب",
+                desc: "تصميم فاخر للضيافة والمناسبات.",
+                price: 95000,
+                oldPrice: 125000,
+                badge: "خصم 24%",
+                img: "images/dinner.jpg"
+            },
+            {
+                id: 2,
+                name: "طقم ترامس قهوة وشاي",
+                desc: "يحفظ الحرارة لفترات طويلة.",
+                price: 54000,
+                oldPrice: 68000,
+                badge: "خصم 20%",
+                img: "images/coffee.jpg"
+            },
+            {
+                id: 3,
+                name: "طقم قدور جرانيت 10 قطع",
+                desc: "توزيع مثالي للحرارة وسهل التنظيف.",
+                price: 150000,
+                oldPrice: 185000,
+                badge: "خصم 19%",
+                img: "images/pots.jpg"
+            }
+        ];
+
+        const products = [
+            {
+                id: 4,
+                name: "طقم فناجين قهوة عربية",
+                desc: "لمسة أنيقة لتقديم القهوة.",
+                price: 30000,
+                img: "images/coffee.jpg"
+            },
+            {
+                id: 5,
+                name: "طقم كاسات عصير كريستال",
+                desc: "زجاج نقي للمشروبات الباردة.",
+                price: 36000,
+                img: "images/cups.jpg"
+            },
+            {
+                id: 6,
+                name: "صينية تقديم ملكية",
+                desc: "حواف ذهبية ومقابض متينة.",
+                price: 24000,
+                img: "images/tray.jpg"
+            },
+            {
+                id: 7,
+                name: "طقم ملاعق وشوك ذهبي",
+                desc: "مقاوم للصدأ بتشطيب أنيق.",
+                price: 48000,
+                img: "images/spoons.jpg"
+            }
+        ];
+
+        const catalog = [...offers, ...products];
+        let cart = [{ ...offers[0], qty: 1 }];
+
+        function formatSDG(value) {
+            return value.toLocaleString("en-US") + " ج.س";
+        }
+
+        function showToast(text) {
+            const toast = document.getElementById("toast");
+            toast.textContent = text;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2400);
+        }
+
+        function renderStore() {
+            document.getElementById("offers-grid").innerHTML = offers.map(item => `
+<article class="card">
+<span class="offer-tag">${item.badge}</span>
+<img src="${item.img}" alt="${item.name}">
+<div class="card-body">
+<div>
+<h3 class="card-title">${item.name}</h3>
+<p class="card-desc">${item.desc}</p>
+</div>
+<div>
+<div class="price">
+<span class="old-price">${formatSDG(item.oldPrice)}</span>${formatSDG(item.price)}
+</div>
+<button class="btn" style="width: 100%;" onclick="addToCart(${item.id})">أضيفي إلى السلة</button>
+</div>
+</div>
+</article>
+            `).join("");
+
+            document.getElementById("products-grid").innerHTML = products.map(item => `
+<article class="card">
+<img src="${item.img}" alt="${item.name}">
+<div class="card-body">
+<div>
+<h3 class="card-title">${item.name}</h3>
+<p class="card-desc">${item.desc}</p>
+</div>
+<div>
+<div class="price">${formatSDG(item.price)}</div>
+<button class="btn" style="width: 100%;" onclick="addToCart(${item.id})">أضيفي إلى السلة</button>
+</div>
+</div>
+</article>
+            `).join("");
+        }
+
+        window.addToCart = function (id) {
+            const prod = catalog.find(p => p.id === id);
+            if (!prod) return;
+            const found = cart.find(i => i.id === id);
+            if (found) {
+                found.qty += 1;
+            } else {
+                cart.push({ ...prod, qty: 1 });
+            }
+            renderCart();
+            showToast(`تمت إضافة "${prod.name}" إلى السلة`);
+        };
+
+        window.changeQty = function (id, diff) {
+            const found = cart.find(i => i.id === id);
+            if (!found) return;
+            found.qty += diff;
+            if (found.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            renderCart();
+        };
+
+        window.removeFromCart = function (id) {
+            cart = cart.filter(i => i.id !== id);
+            renderCart();
+        };
+
+        function renderCart() {
+            const tbody = document.getElementById("cart-tbody");
+            const totalEl = document.getElementById("cart-total");
+            const countEl = document.getElementById("cart-count");
+
+            countEl.textContent = cart.reduce((sum, i) => sum + i.qty, 0);
+            const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+            totalEl.textContent = formatSDG(total);
+
+            if (!cart.length) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 20px; color: var(--brown-mid);">السلة فارغة حالياً</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = cart.map(item => `
+<tr>
+<td><strong>${item.name}</strong></td>
+<td>${formatSDG(item.price)}</td>
+<td>
+<button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+<span style="margin: 0 8px; font-weight: 700;">${item.qty}</span>
+<button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+</td>
+<td><strong>${formatSDG(item.price * item.qty)}</strong></td>
+<td><button class="remove-btn" onclick="removeFromCart(${item.id})">حذف</button></td>
+</tr>
+            `).join("");
+        }
+
+        document.getElementById("order-form").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            if (!cart.length) {
+                showToast("أضيفي منتجاً إلى السلة أولاً");
+                return;
+            }
+
+            const customer = document.getElementById("name").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const address = document.getElementById("address").value.trim();
+            const method = document.querySelector('input[name="payment"]:checked').value;
+            const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+            const itemsSummary = cart.map(i => `${i.name} (${i.qty})`).join("، ");
+
+            try {
+                await addDoc(collection(db, "orders"), {
+                    customer,
+                    phone,
+                    address,
+                    paymentMethod: method,
+                    items: itemsSummary,
+                    totalSDG: total,
+                    createdAt: serverTimestamp()
+                });
+
+                alert(`شكراً ${customer}!\nتم تسجيل طلبك وحفظه في قاعدة البيانات بإجمالي ${formatSDG(total)}\nطريقة الدفع: ${method}`);
+                this.reset();
+                cart = [];
+                renderCart();
+            } catch (error) {
+                console.error("خطأ أثناء حفظ الطلب:", error);
+                showToast("تعذر حفظ الطلب، تحققي من إعدادات Firestore");
+            }
+        });
+
+        document.getElementById("contact-form").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const cName = document.getElementById("c-name").value.trim();
+            const cPhone = document.getElementById("c-phone").value.trim();
+            const cMsg = document.getElementById("c-msg").value.trim();
+
+            try {
+                await addDoc(collection(db, "messages"), {
+                    name: cName,
+                    phone: cPhone,
+                    message: cMsg,
+                    createdAt: serverTimestamp()
+                });
+
+                showToast("تم إرسال رسالتك وحفظها بنجاح");
+                this.reset();
+            } catch (error) {
+                console.error("خطأ أثناء إرسال الرسالة:", error);
+                showToast("تعذر إرسال الرسالة، حاولي مجدداً");
+            }
+        });
+
+        renderStore();
+        renderCart();
+</script>
+
+
+</body>
+</html>
+
